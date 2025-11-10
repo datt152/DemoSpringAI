@@ -1,0 +1,17 @@
+{
+  "frontendFolder": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/./frontend",
+  "themeFolder": "themes",
+  "themeResourceFolder": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/./frontend/generated/jar-resources",
+  "staticOutput": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/target/classes/META-INF/VAADIN/webapp/VAADIN/static",
+  "generatedFolder": "generated",
+  "statsOutput": "D:\\HK1_2025_2026\\LapTrinhWWW\\TranThanhDat_22682831_Shopping\\target\\classes\\META-INF\\VAADIN\\config",
+  "frontendBundleOutput": "D:\\HK1_2025_2026\\LapTrinhWWW\\TranThanhDat_22682831_Shopping\\target\\classes\\META-INF\\VAADIN\\webapp",
+  "devBundleOutput": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/src/main/dev-bundle/webapp",
+  "devBundleStatsOutput": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/src/main/dev-bundle/config",
+  "jarResourcesFolder": "D:/HK1_2025_2026/LapTrinhWWW/TranThanhDat_22682831_Shopping/./frontend/generated/jar-resources",
+  "themeName": "",
+  "clientServiceWorkerSource": "D:\\HK1_2025_2026\\LapTrinhWWW\\TranThanhDat_22682831_Shopping\\target\\sw.ts",
+  "pwaEnabled": false,
+  "offlineEnabled": false,
+  "offlinePath": "'offline.html'"
+}

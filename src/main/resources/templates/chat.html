@@ -1,0 +1,102 @@
+<!-- chat.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .chat-box {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+        }
+
+        .chat-message b {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .user-msg {
+            color: #007BFF;
+        }
+
+        .ai-msg {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Chat với AI</h1>
+
+    <form th:action="@{/chat}" method="post">
+        <input type="text" name="message" placeholder="Nhập tin nhắn..." required />
+        <button type="submit">Gửi</button>
+    </form>
+
+    <div class="chat-box">
+        <div th:each="msg : ${chatHistory}" class="chat-message">
+            <b class="user-msg">User:</b> <span th:text="${msg.user}"></span>
+            <b class="ai-msg">AI:</b> <span th:text="${msg.ai}"></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

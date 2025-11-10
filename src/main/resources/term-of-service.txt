@@ -1,0 +1,76 @@
+PROJECT NAME: Shopping Application
+TECHNOLOGY STACK: Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf
+
+1. ENTITIES:
+
+- User:
+  - Attributes: id, username, password, roles, email, createdAt
+  - Description: Đại diện cho tài khoản đăng nhập hệ thống, có thể là admin hoặc customer.
+
+- Customer:
+  - Attributes: id, name, email, phone, address
+  - Description: Thông tin khách hàng, mỗi Customer có thể tạo nhiều Order.
+
+- Product:
+  - Attributes: id, name, description, price, stock, category
+  - Description: Sản phẩm được bán trên ứng dụng.
+
+- Category:
+  - Attributes: id, name, description
+  - Description: Phân loại sản phẩm, mỗi Category có nhiều Product.
+
+- Order:
+  - Attributes: id, customer, orderDate, status, totalAmount
+  - Description: Đại diện cho đơn hàng, mỗi Order thuộc về một Customer và có nhiều OrderLine.
+
+- OrderLine:
+  - Attributes: id, order, product, quantity, price
+  - Description: Chi tiết sản phẩm trong một Order, mỗi OrderLine liên kết với Product.
+
+2. RELATIONSHIPS:
+
+- User 1 --- * Customer (optional: nếu User là customer)
+- Customer 1 --- * Order
+- Order 1 --- * OrderLine
+- OrderLine * --- 1 Product
+- Product * --- 1 Category
+
+3. SERVICES / COMPONENTS:
+
+- UserService: quản lý đăng ký, đăng nhập, phân quyền.
+- ProductService: quản lý sản phẩm.
+- CustomerService: quản lý thông tin khách hàng.
+- OrderService: quản lý đơn hàng.
+- CartService: quản lý giỏ hàng (thêm/xóa/sửa sản phẩm trước khi đặt hàng).
+- PaymentService (tương lai): xử lý thanh toán.
+
+4. BUSINESS PROCESSES:
+
+- Quy trình đặt hàng:
+  1. Customer đăng nhập hoặc đăng ký.
+  2. Customer duyệt Product và thêm vào Cart.
+  3. Customer xác nhận giỏ hàng, tạo Order.
+  4. OrderLine được tạo cho từng sản phẩm trong Order.
+  5. Tính tổng Order.totalAmount.
+  6. Cập nhật stock Product.
+  7. (Tương lai) PaymentService xử lý thanh toán.
+  8. Cập nhật trạng thái Order (Pending, Paid, Shipped, Delivered).
+
+- Quy trình quản lý sản phẩm:
+  1. Admin đăng nhập.
+  2. Thêm / sửa / xóa Product.
+  3. Gán Product vào Category.
+
+5. SECURITY:
+
+- Spring Security:
+  - Role-based access: ADMIN, CUSTOMER
+  - Customer chỉ truy cập trang mua hàng và đơn hàng của mình.
+  - Admin truy cập quản lý sản phẩm, khách hàng, đơn hàng.
+
+6. NOTES:
+
+- Mỗi entity đều có trường id là khóa chính.
+- Sử dụng JPA/Hibernate để ánh xạ entity sang DB.
+- Các dịch vụ chính (Service layer) dùng @Service và gọi Repository layer để thao tác DB.
+- Thymeleaf được sử dụng để render giao diện.
